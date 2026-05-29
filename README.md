@@ -1,59 +1,109 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AgriPortal 🌾
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+AgriPortal is a modern agricultural web platform connecting farmers and buyers. It features product listings, order management, real-time chats, weather updates, market price tracking, and AI-driven recommendations.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🛠️ Prerequisites
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+To run this project on your system, ensure you have the following installed:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **PHP**: `^8.2`
+- **Composer** (PHP Package Manager)
+- **Node.js** (includes NPM)
+- **Database**: MySQL, PostgreSQL, or SQLite
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🚀 Setup Instructions
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Follow these step-by-step instructions to clone, configure, and run the project locally.
 
-## Laravel Sponsors
+### 1. Clone the Repository
+Clone the project repository to your local machine:
+```bash
+git clone https://github.com/Kunalkumar82/agriportal.git
+cd agriportal
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Install PHP Dependencies
+Use Composer to install the required Laravel framework dependencies:
+```bash
+composer install
+```
 
-### Premium Partners
+### 3. Install Frontend Dependencies
+Use NPM to install frontend packages (Tailwind CSS, Vite, etc.):
+```bash
+npm install
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 4. Set Up Configuration File
+Copy the environment template file to create a local `.env` configuration file:
 
-## Contributing
+**On Windows (PowerShell):**
+```powershell
+copy .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**On macOS/Linux:**
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+### 5. Generate Application Key
+Generate the unique application encryption key required by Laravel:
+```bash
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 6. Configure the Database
+Open the `.env` file in your text editor and update the database configuration section to match your local setup:
 
-## Security Vulnerabilities
+```ini
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+> [!NOTE]
+> Make sure to create the database in your database management system (e.g., phpMyAdmin, TablePlus) before running the migrations.
 
-## License
+### 7. Run Database Migrations
+Create the database tables and schema structures:
+```bash
+php artisan migrate
+```
+*(Optional) If there are any database seeders, you can run them using:*
+```bash
+php artisan migrate --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 8. Link Storage Directory
+Generate the storage symlink so that user-uploaded files (like product images) are publicly accessible:
+```bash
+php artisan storage:link
+```
+
+### 9. Build Frontend Assets
+Compile the CSS and JS files for local development:
+```bash
+npm run dev
+```
+
+### 10. Start the Laravel Server
+In a separate terminal tab or window, launch the Laravel local development server:
+```bash
+php artisan serve
+```
+
+---
+
+## 🌐 Access the Application
+
+Once both development servers are running:
+- **Backend (Laravel Serve)**: Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your web browser.
+- **Frontend (Vite Server)**: Runs dynamically alongside Laravel to hot-reload styling and scripts.
